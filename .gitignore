@@ -1,0 +1,57 @@
+# Build and target directories
+target/
+**/target/
+dist/
+**/dist/
+*.tsbuildinfo
+build/
+**/build/
+out/
+**/out/
+
+# Node & Frontend dependencies (for future phases)
+node_modules/
+**/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.secret
+*.credentials
+application-local.yml
+application-local.yaml
+application-local.properties
+
+# IDE and Editor files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.code-workspace
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+logs/
+**/logs/
+*.log
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Crash logs
+hs_err_pid*
+replay_pid*

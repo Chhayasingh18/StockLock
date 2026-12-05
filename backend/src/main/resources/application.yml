@@ -1,0 +1,66 @@
+spring:
+  application:
+    name: stocklock-backend
+  config:
+    import: optional:file:./.env[.properties]
+  datasource:
+    url: ${DATABASE_URL}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 0
+      connection-timeout: 30000
+  flyway:
+    enabled: true
+    url: ${DATABASE_URL_DIRECT}
+    locations: classpath:db/migration
+    validate-on-migrate: true
+    clean-disabled: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 2MB
+      max-request-size: 3MB
+
+server:
+  port: ${PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+stocklock:
+  security:
+    jwt:
+      secret: ${JWT_SECRET}
+      expiration-minutes: 30
+      issuer: stocklock-api
+    cors:
+      allowed-origins:
+        - http://localhost:5173
+        - ${FRONTEND_ORIGIN:http://localhost:5173}
+  expiration:
+    scheduler:
+      enabled: true
+      fixed-delay-ms: 60000
+  storage:
+    cloudinary:
+      enabled: ${CLOUDINARY_ENABLED:true}
+      cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+      api-key: ${CLOUDINARY_API_KEY:}
+      api-secret: ${CLOUDINARY_API_SECRET:}
+      folder: ${CLOUDINARY_FOLDER:stocklock/products}
+      max-file-size-bytes: 2097152
